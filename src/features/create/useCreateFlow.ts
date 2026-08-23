@@ -145,11 +145,24 @@ export function useCreateFlow() {
     // WhatsApp .txt exports carry each message's sender as a plain display name, not a separate
     // ID -- ParsedChat.participants is that same set of names, so Person.id === displayName here.
     const people: Person[] = chat.participants.map((name) => ({ id: name, displayName: name }));
+    // compose.ts needs real Message rows to resolve verbatim quote/callback text -- send only the
+    // ones actually referenced (every occurrence's evidenceMessageIds + every verifiedCallback's
+    // then/now message ids), not the whole chat, to keep the request body bounded.
+    const referencedMessageIds = new Set<string>();
+    for (const occurrence of occurrences) {
+      occurrence.evidenceMessageIds.forEach((id) => referencedMessageIds.add(id));
+    }
+    for (const callback of verifiedCallbacks) {
+      referencedMessageIds.add(callback.thenMessageId);
+      callback.nowMessageIds.forEach((id) => referencedMessageIds.add(id));
+    }
+    const composeMessages = chat.messages.filter((m) => referencedMessageIds.has(m.id));
     const composeResult = await postJson<{ book: BookDocument }>("/api/compose", {
       occurrences,
       clusters,
       verifiedCallbacks,
       people,
+      messages: composeMessages,
       sourceMeta: {
         digest: digestParsedChat(chat),
         messageCount: chat.messageCount,

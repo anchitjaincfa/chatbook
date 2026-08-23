@@ -72,7 +72,7 @@ describe("POST /api/verify", () => {
     readRunCookieMock.mockResolvedValue(VALID_TICKET);
     consumeRunBudgetMock.mockRejectedValue(new RunBudgetError("budget_exceeded", "exhausted"));
 
-    const res = await POST(makeRequest({ clusters: [CLUSTER], sourceWindows: [{ clusterId: "cl_1", messages: [MESSAGE] }] }));
+    const res = await POST(makeRequest({ clusters: [CLUSTER], sourceWindows: [{ clusterId: "cl_1", thenMessages: [MESSAGE], nowMessages: [MESSAGE] }] }));
     expect(res.status).toBe(402);
     expect(verifyCallbackMock).not.toHaveBeenCalled();
   });
@@ -89,7 +89,7 @@ describe("POST /api/verify", () => {
     expect(verifyCallbackMock).not.toHaveBeenCalled();
   });
 
-  it("calls verifyCallback with the same window as both then/now for a matching cluster, and returns its result", async () => {
+  it("calls verifyCallback with the separate then/now windows for a matching cluster, and returns its result", async () => {
     cookiesMock.mockResolvedValue({ get: () => undefined, set: vi.fn() });
     readRunCookieMock.mockResolvedValue(VALID_TICKET);
     consumeRunBudgetMock.mockResolvedValue({});
@@ -104,7 +104,7 @@ describe("POST /api/verify", () => {
       usage: { calls: 1, inputTokens: 10, outputTokens: 5, totalTokens: 15 },
     });
 
-    const res = await POST(makeRequest({ clusters: [CLUSTER], sourceWindows: [{ clusterId: "cl_1", messages: [MESSAGE] }] }));
+    const res = await POST(makeRequest({ clusters: [CLUSTER], sourceWindows: [{ clusterId: "cl_1", thenMessages: [MESSAGE], nowMessages: [MESSAGE] }] }));
     expect(res.status).toBe(200);
     const body = await res.json();
     expect(body.verifiedCallbacks).toHaveLength(1);
@@ -115,6 +115,10 @@ describe("POST /api/verify", () => {
       expect.objectContaining({ clusterId: "cl_1", thenWindow: expect.any(Array), nowWindow: expect.any(Array) })
     );
     const [, window] = verifyCallbackMock.mock.calls[0];
-    expect(window.thenWindow).toBe(window.nowWindow);
+    // Zod fills in defaults (attachmentMarkers: [], isSystemMessage: false) during
+    // VerifyRequestSchema validation, so the message that reaches verifyCallback is the
+    // normalized shape, not the bare MESSAGE fixture literal.
+    expect(window.thenWindow).toEqual([{ ...MESSAGE, attachmentMarkers: [], isSystemMessage: false }]);
+    expect(window.nowWindow).toEqual([{ ...MESSAGE, attachmentMarkers: [], isSystemMessage: false }]);
   });
 });

@@ -45,14 +45,15 @@ describe("buildSourceWindows", () => {
 
     const windows = buildSourceWindows([cluster], occurrences, messages, 2);
     expect(windows).toHaveLength(1);
-    const ids = windows[0].messages.map((m) => m.id);
-    // radius 2 around index 5: 3,4,5,6,7; around index 15: 13,14,15,16,17
-    expect(ids).toEqual([
+    // radius 2 around index 5 ("then"): 3,4,5,6,7; around index 15 ("now"): 13,14,15,16,17
+    expect(windows[0].thenMessages.map((m) => m.id)).toEqual([
       "m_00003",
       "m_00004",
       "m_00005",
       "m_00006",
       "m_00007",
+    ]);
+    expect(windows[0].nowMessages.map((m) => m.id)).toEqual([
       "m_00013",
       "m_00014",
       "m_00015",
@@ -71,12 +72,11 @@ describe("buildSourceWindows", () => {
       laterOccurrenceIds: ["o2"],
     };
     const windows = buildSourceWindows([cluster], occurrences, messages, 2);
-    const ids = windows[0].messages.map((m) => m.id);
-    expect(ids[0]).toBe("m_00000");
-    expect(ids[ids.length - 1]).toBe("m_00019");
+    expect(windows[0].thenMessages[0].id).toBe("m_00000");
+    expect(windows[0].nowMessages[windows[0].nowMessages.length - 1].id).toBe("m_00019");
   });
 
-  it("dedupes overlapping windows and returns messages sorted by index", () => {
+  it("dedupes overlapping messages within each side and returns them sorted by index", () => {
     const occurrences = [makeOccurrence("o1", ["m_00005", "m_00006"])];
     const cluster: Cluster = {
       id: "c1",
@@ -86,10 +86,12 @@ describe("buildSourceWindows", () => {
       laterOccurrenceIds: ["o1"],
     };
     const windows = buildSourceWindows([cluster], occurrences, messages, 1);
-    const ids = windows[0].messages.map((m) => m.id);
-    expect(new Set(ids).size).toBe(ids.length);
-    const indices = windows[0].messages.map((m) => m.index);
-    expect(indices).toEqual([...indices].sort((a, b) => a - b));
+    for (const side of [windows[0].thenMessages, windows[0].nowMessages]) {
+      const ids = side.map((m) => m.id);
+      expect(new Set(ids).size).toBe(ids.length);
+      const indices = side.map((m) => m.index);
+      expect(indices).toEqual([...indices].sort((a, b) => a - b));
+    }
   });
 
   it("drops a cluster whose occurrence ids cannot be resolved", () => {

@@ -42,6 +42,7 @@ const VALID_BODY = {
   clusters: [],
   verifiedCallbacks: [],
   people: [],
+  messages: [],
   sourceMeta: { digest: "whatsapp-txt:1:2026-01-01T00:00:00.000Z", messageCount: 1, dateRange: ["2026-01-01T00:00:00.000Z", "2026-01-01T00:01:00.000Z"] },
 };
 

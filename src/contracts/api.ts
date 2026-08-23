@@ -68,13 +68,17 @@ export const ReduceResponseSchema = z.object({
 
 // ---- POST /api/verify ----
 // Top cluster hypotheses + the exact source message windows around their claimed then/now IDs.
-// Only clusters returned here with verified:true are eligible to become callback blocks.
+// thenMessages/nowMessages are separate arrays (not one flat `messages` list) because verify.ts's
+// pipeline stage checks the model's citations against each side independently — collapsing them
+// into one array would make it impossible to tell which claimed message is the origin vs. the
+// callback. Only clusters returned here with verified:true are eligible to become callback blocks.
 export const VerifyRequestSchema = z.object({
   clusters: z.array(ClusterSchema).min(1),
   sourceWindows: z.array(
     z.object({
       clusterId: z.string(),
-      messages: z.array(MessageSchema).min(1),
+      thenMessages: z.array(MessageSchema).min(1),
+      nowMessages: z.array(MessageSchema).min(1),
     })
   ),
 });
@@ -85,11 +89,16 @@ export const VerifyResponseSchema = z.object({
 // ---- POST /api/compose ----
 // Everything gathered so far -> a schema-valid BookDocument. Only verified content may compose
 // into callback blocks; non-literal narrative text must carry supportRefs per book-document.ts.
+// `messages` carries the real Message rows the compose stage needs to resolve verbatim quote/
+// callback text (every message referenced by any submitted occurrence's evidenceMessageIds or any
+// verifiedCallback's thenMessageId/nowMessageIds — not the whole chat) — composeBook cannot honor
+// its "every literal quote is verbatim source text" guarantee without this.
 export const ComposeRequestSchema = z.object({
   occurrences: z.array(OccurrenceSchema),
   clusters: z.array(ClusterSchema),
   verifiedCallbacks: z.array(VerifiedCallbackSchema),
   people: z.array(PersonSchema),
+  messages: z.array(MessageSchema),
   sourceMeta: z.object({
     digest: z.string(),
     messageCount: z.number().int().nonnegative(),

@@ -19,19 +19,9 @@ const STAGE = "compose";
  * POST /api/compose -- everything gathered so far in, a schema-valid BookDocument out. One call per
  * run (best-effort "final" bookkeeping call at the end, per the build brief).
  *
- * KNOWN CONTRACT GAP (found in a frozen file, worked around here rather than edited -- see this
- * route group's build brief): compose.ts's `composeBook` requires a `messagesById: Map<string,
- * Message>` to resolve verbatim quote text and then/now callback message text -- but the frozen
- * `ComposeRequestSchema` (contracts/api.ts) carries no raw `Message` data at all, only
- * `occurrences`/`clusters`/`verifiedCallbacks`/`people`/`sourceMeta`. There is no way to reconstruct
- * real message text from ids alone. This route passes an EMPTY `messagesById` map, which is safe
- * (compose.ts is defensively coded for missing messages: `pickQuoteMessage` returns undefined and
- * `then-now` spreads fall back to a plain heading block instead of a `callback` block when a message
- * id can't be resolved -- see compose.ts's `buildSpread`), but it means quote/callback blocks will be
- * effectively empty/degraded to fallback narrative text rather than genuinely absent -- the compose
- * stage cannot honor its own "every literal quote is verbatim source text" guarantee without message
- * data. Recommend adding a `messages: z.array(MessageSchema)` field (or similar) to
- * ComposeRequestSchema so this route can build a real `messagesById`.
+ * `messages` on the request carries the real Message rows compose.ts needs to resolve verbatim
+ * quote/callback text (built into a `messagesById` map below) -- see ComposeRequestSchema's comment
+ * in contracts/api.ts.
  */
 export async function POST(request: Request): Promise<NextResponse> {
   const startedAt = Date.now();
@@ -56,7 +46,7 @@ export async function POST(request: Request): Promise<NextResponse> {
     return missingRunCookieResponse();
   }
 
-  const { occurrences, clusters, verifiedCallbacks, people, sourceMeta } = parsed.data;
+  const { occurrences, clusters, verifiedCallbacks, people, messages, sourceMeta } = parsed.data;
   const estimatedCents = estimateUsdCentsForTexts(occurrences.flatMap((o) => [o.motif, o.neutralSummary]));
 
   try {
@@ -71,8 +61,7 @@ export async function POST(request: Request): Promise<NextResponse> {
   }
 
   try {
-    // See the KNOWN CONTRACT GAP note above -- ComposeRequestSchema carries no raw Message data.
-    const messagesById = new Map<string, Message>();
+    const messagesById = new Map<string, Message>(messages.map((m) => [m.id, m]));
 
     const result = await composeBook({
       occurrences,

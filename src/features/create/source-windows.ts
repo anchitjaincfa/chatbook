@@ -3,7 +3,8 @@ import type { Cluster, Occurrence } from "../../contracts/pipeline";
 
 export interface SourceWindow {
   clusterId: string;
-  messages: Message[];
+  thenMessages: Message[];
+  nowMessages: Message[];
 }
 
 /**
@@ -12,11 +13,13 @@ export interface SourceWindow {
  * (earliestOccurrenceId / laterOccurrenceIds) -- the actual claimed message IDs live on those
  * occurrences' `evidenceMessageIds` -- so this resolves cluster -> occurrence -> evidence message
  * IDs, then takes a small chronological window (by `Message.index`) around each one from the
- * already-parsed local `ParsedChat.messages`.
+ * already-parsed local `ParsedChat.messages`. thenMessages/nowMessages are kept separate (matching
+ * VerifyRequestSchema) so the verify stage can check the model's "then" vs "now" citations
+ * independently instead of against one collapsed window.
  *
- * Clusters whose referenced occurrences can't be found, or that resolve to zero messages, are
- * dropped rather than sent with an empty `messages` array -- `VerifyRequestSchema` requires at
- * least one message per window.
+ * Clusters whose referenced occurrences can't be found, or that resolve to zero messages on either
+ * side, are dropped rather than sent with an empty array -- `VerifyRequestSchema` requires at least
+ * one message per side.
  */
 export function buildSourceWindows(
   clusters: Cluster[],
@@ -35,22 +38,10 @@ export function buildSourceWindows(
     return allMessages.slice(start, end);
   }
 
-  const windows: SourceWindow[] = [];
-
-  for (const cluster of clusters) {
-    const claimedMessageIds = new Set<string>();
-
-    const earliest = occurrenceById.get(cluster.earliestOccurrenceId);
-    earliest?.evidenceMessageIds.forEach((id) => claimedMessageIds.add(id));
-
-    for (const laterId of cluster.laterOccurrenceIds) {
-      const later = occurrenceById.get(laterId);
-      later?.evidenceMessageIds.forEach((id) => claimedMessageIds.add(id));
-    }
-
+  function windowsFor(messageIds: Set<string>): Message[] {
     const seen = new Set<string>();
     const messages: Message[] = [];
-    for (const id of claimedMessageIds) {
+    for (const id of messageIds) {
       for (const m of windowAround(id)) {
         if (!seen.has(m.id)) {
           seen.add(m.id);
@@ -59,9 +50,28 @@ export function buildSourceWindows(
       }
     }
     messages.sort((a, b) => a.index - b.index);
+    return messages;
+  }
 
-    if (messages.length > 0) {
-      windows.push({ clusterId: cluster.id, messages });
+  const windows: SourceWindow[] = [];
+
+  for (const cluster of clusters) {
+    const thenIds = new Set<string>();
+    const nowIds = new Set<string>();
+
+    const earliest = occurrenceById.get(cluster.earliestOccurrenceId);
+    earliest?.evidenceMessageIds.forEach((id) => thenIds.add(id));
+
+    for (const laterId of cluster.laterOccurrenceIds) {
+      const later = occurrenceById.get(laterId);
+      later?.evidenceMessageIds.forEach((id) => nowIds.add(id));
+    }
+
+    const thenMessages = windowsFor(thenIds);
+    const nowMessages = windowsFor(nowIds);
+
+    if (thenMessages.length > 0 && nowMessages.length > 0) {
+      windows.push({ clusterId: cluster.id, thenMessages, nowMessages });
     }
   }
 
