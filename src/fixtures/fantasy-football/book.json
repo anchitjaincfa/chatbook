@@ -1,0 +1,945 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "digest": "fixture:dynasty-degenerates-v1",
+    "messageCount": 74,
+    "dateRange": [
+      "2023-08-20T14:02:00Z",
+      "2025-12-28T23:06:30Z"
+    ]
+  },
+  "metadata": {
+    "title": "Dynasty Degenerates",
+    "subtitle": "Three Seasons of Curses, Trash Talk, and One Waiver Wire Wizard",
+    "locale": "en-US"
+  },
+  "printPreset": {
+    "id": "hardcover-8x8-24pg-v1",
+    "pageWidthPt": 576,
+    "pageHeightPt": 576,
+    "bleedPt": 9,
+    "safetyPt": 18,
+    "gutterPt": 27,
+    "interiorPageCount": 24,
+    "spreadCount": 12
+  },
+  "people": [
+    {
+      "id": "jake",
+      "displayName": "Jake"
+    },
+    {
+      "id": "marcus",
+      "displayName": "Marcus"
+    },
+    {
+      "id": "priya",
+      "displayName": "Priya"
+    },
+    {
+      "id": "dev",
+      "displayName": "Dev"
+    },
+    {
+      "id": "sam",
+      "displayName": "Sam"
+    },
+    {
+      "id": "liz",
+      "displayName": "Liz"
+    },
+    {
+      "id": "tony",
+      "displayName": "Tony"
+    },
+    {
+      "id": "nina",
+      "displayName": "Nina"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "ch-draft",
+      "title": "The Draft & The Curse",
+      "spreadIds": [
+        "sp-01",
+        "sp-02",
+        "sp-03"
+      ]
+    },
+    {
+      "id": "ch-godfather",
+      "title": "The Godfather Bowl",
+      "spreadIds": [
+        "sp-04",
+        "sp-05",
+        "sp-06"
+      ]
+    },
+    {
+      "id": "ch-week13",
+      "title": "Kessler's Krew & The Week 13 Curse",
+      "spreadIds": [
+        "sp-07",
+        "sp-08",
+        "sp-09"
+      ]
+    },
+    {
+      "id": "ch-legends",
+      "title": "Legends & Awards",
+      "spreadIds": [
+        "sp-10",
+        "sp-11",
+        "sp-12"
+      ]
+    }
+  ],
+  "spreads": [
+    {
+      "id": "sp-01",
+      "chapterId": "ch-draft",
+      "template": "chapter-opener",
+      "pages": [
+        {
+          "side": "left",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "The Draft & The Curse"
+            },
+            {
+              "type": "narrative",
+              "text": "Every August, Dev drafts a running back in round one and calls it bulletproof. Three seasons running, that running back has not made it to January.",
+              "supportKind": "source_supported",
+              "supportRefs": [
+                {
+                  "primaryMessageId": "m_00003_30b4856d",
+                  "messageIds": [
+                    "m_00003_30b4856d",
+                    "m_00005_75f803d9",
+                    "m_00033_24b009be",
+                    "m_00053_a632f280"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "side": "right",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Draft Day, Every Year"
+            },
+            {
+              "type": "narrative",
+              "text": "Same league, same optimism, same ending. Here's how round one has gone since 2023.",
+              "supportKind": "interpretive",
+              "supportRefs": [
+                {
+                  "primaryMessageId": "m_00004_f330951a",
+                  "messageIds": [
+                    "m_00004_f330951a",
+                    "m_00034_b7636b82",
+                    "m_00054_69e09ee2"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-02",
+      "chapterId": "ch-draft",
+      "template": "moment",
+      "pages": [
+        {
+          "side": "left",
+          "blocks": [
+            {
+              "type": "quote",
+              "text": "This time it's different Tony. Round 1 pick is bulletproof.",
+              "speakerId": "dev",
+              "timestamp": "2023-09-02T23:11:02Z",
+              "evidence": {
+                "primaryMessageId": "m_00005_75f803d9",
+                "messageIds": [
+                  "m_00005_75f803d9"
+                ]
+              }
+            },
+            {
+              "type": "narrative",
+              "text": "Round 1, 2023: Breece Hall. Out for the season by mid-December.",
+              "supportKind": "source_supported",
+              "supportRefs": [
+                {
+                  "primaryMessageId": "m_00022_6a692ae3",
+                  "messageIds": [
+                    "m_00022_6a692ae3",
+                    "m_00003_30b4856d"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "side": "right",
+          "blocks": [
+            {
+              "type": "quote",
+              "text": "Round 1 this year: Bijan Robinson. New year, new bulletproof round 1 pick.",
+              "speakerId": "dev",
+              "timestamp": "2024-09-01T23:20:00Z",
+              "evidence": {
+                "primaryMessageId": "m_00033_24b009be",
+                "messageIds": [
+                  "m_00033_24b009be"
+                ]
+              }
+            },
+            {
+              "type": "narrative",
+              "text": "Round 1, 2024: Bijan Robinson. Tweaked his knee in garbage time by December.",
+              "supportKind": "source_supported",
+              "supportRefs": [
+                {
+                  "primaryMessageId": "m_00044_eed934da",
+                  "messageIds": [
+                    "m_00044_eed934da",
+                    "m_00033_24b009be"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-03",
+      "chapterId": "ch-draft",
+      "template": "then-now",
+      "pages": [
+        {
+          "side": "left",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "The Round 1 Curse"
+            },
+            {
+              "type": "callback",
+              "title": "Bulletproof, Allegedly",
+              "then": {
+                "quote": "This time it's different Tony. Round 1 pick is bulletproof.",
+                "speakerId": "dev",
+                "timestamp": "2023-09-02T23:11:02Z",
+                "evidence": {
+                  "primaryMessageId": "m_00005_75f803d9",
+                  "messageIds": [
+                    "m_00005_75f803d9"
+                  ]
+                }
+              },
+              "now": [
+                {
+                  "quote": "Dev's round 1 pick has now failed him three seasons in a row. this is officially a pattern",
+                  "speakerId": "tony",
+                  "timestamp": "2025-11-30T21:21:10Z",
+                  "evidence": {
+                    "primaryMessageId": "m_00065_4fb5b342",
+                    "messageIds": [
+                      "m_00065_4fb5b342"
+                    ]
+                  }
+                }
+              ],
+              "connectiveText": "Two years and two more ‘bulletproof’ round-1 picks later, the league had seen enough to call it a pattern.",
+              "supportKind": "source_supported",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "side": "right",
+          "blocks": [
+            {
+              "type": "quote",
+              "text": "meanwhile Jonathan Taylor left today's game early. round 1 curse: 3 for 3. I need to stop picking RBs round 1",
+              "speakerId": "dev",
+              "timestamp": "2025-11-30T21:20:40Z",
+              "evidence": {
+                "primaryMessageId": "m_00064_c09bdc15",
+                "messageIds": [
+                  "m_00064_c09bdc15"
+                ]
+              }
+            },
+            {
+              "type": "narrative",
+              "text": "2023: Breece Hall, out by December. 2024: Bijan Robinson, hurt in garbage time. 2025: Jonathan Taylor, out early in week 13. Three for three.",
+              "supportKind": "source_supported",
+              "supportRefs": [
+                {
+                  "primaryMessageId": "m_00022_6a692ae3",
+                  "messageIds": [
+                    "m_00022_6a692ae3",
+                    "m_00044_eed934da",
+                    "m_00064_c09bdc15"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-04",
+      "chapterId": "ch-godfather",
+      "template": "chapter-opener",
+      "pages": [
+        {
+          "side": "left",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "The Godfather Bowl"
+            },
+            {
+              "type": "narrative",
+              "text": "Marcus and Priya's annual grudge match, three seasons running. Priya has never lost it. Marcus has never let it go.",
+              "supportKind": "source_supported",
+              "supportRefs": [
+                {
+                  "primaryMessageId": "m_00010_55cdcdaa",
+                  "messageIds": [
+                    "m_00010_55cdcdaa",
+                    "m_00012_25756223",
+                    "m_00037_1f3454f5",
+                    "m_00057_5e9f0b3a"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "side": "right",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "An Offer He Can't Refuse"
+            },
+            {
+              "type": "narrative",
+              "text": "The name, the trash talk, and the 3-0 record all trace back to one brutal week in 2023.",
+              "supportKind": "source_supported",
+              "supportRefs": [
+                {
+                  "primaryMessageId": "m_00010_55cdcdaa",
+                  "messageIds": [
+                    "m_00010_55cdcdaa",
+                    "m_00013_338f6049"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-05",
+      "chapterId": "ch-godfather",
+      "template": "quote-grid",
+      "pages": [
+        {
+          "side": "left",
+          "blocks": [
+            {
+              "type": "quote",
+              "text": "GODFATHER BOWL W. Marcus you scored 61 points and still lost, incredible",
+              "speakerId": "priya",
+              "timestamp": "2023-10-08T22:31:00Z",
+              "evidence": {
+                "primaryMessageId": "m_00013_338f6049",
+                "messageIds": [
+                  "m_00013_338f6049"
+                ]
+              }
+            },
+            {
+              "type": "quote",
+              "text": "61 POINTS. SIXTY ONE. and I lose. this league is rigged",
+              "speakerId": "marcus",
+              "timestamp": "2023-10-08T22:31:40Z",
+              "evidence": {
+                "primaryMessageId": "m_00014_5aabc4fa",
+                "messageIds": [
+                  "m_00014_5aabc4fa"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "side": "right",
+          "blocks": [
+            {
+              "type": "quote",
+              "text": "Godfather Bowl 2: Priya wins again. Marcus I really do make you offers you can't refuse",
+              "speakerId": "priya",
+              "timestamp": "2024-10-13T22:40:00Z",
+              "evidence": {
+                "primaryMessageId": "m_00037_1f3454f5",
+                "messageIds": [
+                  "m_00037_1f3454f5"
+                ]
+              }
+            },
+            {
+              "type": "quote",
+              "text": "Godfather Bowl 3: Priya wins. 3-0 all time. an offer he can never refuse, apparently",
+              "speakerId": "priya",
+              "timestamp": "2025-10-12T22:35:00Z",
+              "evidence": {
+                "primaryMessageId": "m_00057_5e9f0b3a",
+                "messageIds": [
+                  "m_00057_5e9f0b3a"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-06",
+      "chapterId": "ch-godfather",
+      "template": "then-now",
+      "pages": [
+        {
+          "side": "left",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "61 Points And Still Lost"
+            },
+            {
+              "type": "callback",
+              "title": "The Loss That Never Dies",
+              "then": {
+                "quote": "GODFATHER BOWL W. Marcus you scored 61 points and still lost, incredible",
+                "speakerId": "priya",
+                "timestamp": "2023-10-08T22:31:00Z",
+                "evidence": {
+                  "primaryMessageId": "m_00013_338f6049",
+                  "messageIds": [
+                    "m_00013_338f6049"
+                  ]
+                }
+              },
+              "now": [
+                {
+                  "quote": "meanwhile I'm 0-3 lifetime in the Godfather Bowl and Priya still hasn't let me forget the 61-point loss from season 1",
+                  "speakerId": "marcus",
+                  "timestamp": "2025-12-28T23:06:00Z",
+                  "evidence": {
+                    "primaryMessageId": "m_00072_87a20467",
+                    "messageIds": [
+                      "m_00072_87a20467"
+                    ]
+                  }
+                }
+              ],
+              "connectiveText": "Two full seasons later, the 61-point loss was still the first thing either of them brought up.",
+              "supportKind": "source_supported",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "side": "right",
+          "blocks": [
+            {
+              "type": "quote",
+              "text": "never will. 61 points and a loss is forever content",
+              "speakerId": "priya",
+              "timestamp": "2025-12-28T23:06:30Z",
+              "evidence": {
+                "primaryMessageId": "m_00073_1931d065",
+                "messageIds": [
+                  "m_00073_1931d065"
+                ]
+              }
+            },
+            {
+              "type": "narrative",
+              "text": "Final tally after three seasons: Priya 3, Marcus 0 — and one 61-point loss that is now permanent league lore.",
+              "supportKind": "computed_fact",
+              "supportRefs": [
+                {
+                  "primaryMessageId": "m_00057_5e9f0b3a",
+                  "messageIds": [
+                    "m_00057_5e9f0b3a",
+                    "m_00072_87a20467",
+                    "m_00073_1931d065"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-07",
+      "chapterId": "ch-week13",
+      "template": "chapter-opener",
+      "pages": [
+        {
+          "side": "left",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Kessler's Krew & The Week 13 Curse"
+            },
+            {
+              "type": "narrative",
+              "text": "Named after Liz's dog, Kessler's Krew carried a Week 13 losing streak into the league's second season — and a prediction from Tony that would not age well.",
+              "supportKind": "source_supported",
+              "supportRefs": [
+                {
+                  "primaryMessageId": "m_00008_8755bda7",
+                  "messageIds": [
+                    "m_00008_8755bda7",
+                    "m_00018_dbb94543",
+                    "m_00028_1d7289e2"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "side": "right",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Named After A Very Good Dog"
+            },
+            {
+              "type": "narrative",
+              "text": "Kessler is, for the record, a dog. He does not set the lineup. Liz wanted that on the record.",
+              "supportKind": "literal_quote",
+              "supportRefs": [
+                {
+                  "primaryMessageId": "m_00020_d429b310",
+                  "messageIds": [
+                    "m_00020_d429b310",
+                    "m_00008_8755bda7"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-08",
+      "chapterId": "ch-week13",
+      "template": "moment",
+      "pages": [
+        {
+          "side": "left",
+          "blocks": [
+            {
+              "type": "quote",
+              "text": "Week 13 again. Kessler's Krew has never won week 13. Not once in franchise history.",
+              "speakerId": "liz",
+              "timestamp": "2023-11-30T19:00:00Z",
+              "evidence": {
+                "primaryMessageId": "m_00018_dbb94543",
+                "messageIds": [
+                  "m_00018_dbb94543"
+                ]
+              }
+            },
+            {
+              "type": "narrative",
+              "text": "2023: the curse holds. 2024: Liz breaks it for the first time in franchise history.",
+              "supportKind": "source_supported",
+              "supportRefs": [
+                {
+                  "primaryMessageId": "m_00019_143c7931",
+                  "messageIds": [
+                    "m_00019_143c7931",
+                    "m_00043_58f59143"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "side": "right",
+          "blocks": [
+            {
+              "type": "quote",
+              "text": "WON WEEK 13. the curse is DEAD. Kessler avenged",
+              "speakerId": "liz",
+              "timestamp": "2024-12-01T21:00:00Z",
+              "evidence": {
+                "primaryMessageId": "m_00042_4a414f07",
+                "messageIds": [
+                  "m_00042_4a414f07"
+                ]
+              }
+            },
+            {
+              "type": "quote",
+              "text": "Liz breaks the week 13 curse in year 2. historic",
+              "speakerId": "jake",
+              "timestamp": "2024-12-01T21:00:40Z",
+              "evidence": {
+                "primaryMessageId": "m_00043_58f59143",
+                "messageIds": [
+                  "m_00043_58f59143"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-09",
+      "chapterId": "ch-week13",
+      "template": "then-now",
+      "pages": [
+        {
+          "side": "left",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Tony's Prediction"
+            },
+            {
+              "type": "callback",
+              "title": "Never Sniffs The Playoffs",
+              "then": {
+                "quote": "for the record: I predict Liz finishes dead last again next year and never sniffs the playoffs. book it.",
+                "speakerId": "tony",
+                "timestamp": "2024-01-04T22:02:00Z",
+                "evidence": {
+                  "primaryMessageId": "m_00028_1d7289e2",
+                  "messageIds": [
+                    "m_00028_1d7289e2"
+                  ]
+                }
+              },
+              "now": [
+                {
+                  "quote": "Liz just clinched a playoff spot. Tony, remember your prediction from last January?",
+                  "speakerId": "nina",
+                  "timestamp": "2025-01-02T22:15:00Z",
+                  "evidence": {
+                    "primaryMessageId": "m_00046_949acdc6",
+                    "messageIds": [
+                      "m_00046_949acdc6"
+                    ]
+                  }
+                },
+                {
+                  "quote": "also for the record: Tony predicted in Jan 2024 I'd never make the playoffs. I made the playoffs both of the last two years and Kessler's Krew broke the week 13 curse twice. how's that prediction aging Tony",
+                  "speakerId": "liz",
+                  "timestamp": "2025-12-28T23:05:00Z",
+                  "evidence": {
+                    "primaryMessageId": "m_00070_9560347d",
+                    "messageIds": [
+                      "m_00070_9560347d"
+                    ]
+                  }
+                }
+              ],
+              "connectiveText": "Two playoff appearances and two broken week-13 curses later, the league made sure Tony would never live this down.",
+              "supportKind": "source_supported",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "side": "right",
+          "blocks": [
+            {
+              "type": "quote",
+              "text": "...I said she'd never sniff the playoffs. she's currently sniffing the playoffs",
+              "speakerId": "tony",
+              "timestamp": "2025-01-02T22:15:30Z",
+              "evidence": {
+                "primaryMessageId": "m_00047_29fc7d62",
+                "messageIds": [
+                  "m_00047_29fc7d62"
+                ]
+              }
+            },
+            {
+              "type": "quote",
+              "text": "poorly. it's aging extremely poorly. I'll never predict anything about Kessler's Krew again",
+              "speakerId": "tony",
+              "timestamp": "2025-12-28T23:05:30Z",
+              "evidence": {
+                "primaryMessageId": "m_00071_4f31a108",
+                "messageIds": [
+                  "m_00071_4f31a108"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-10",
+      "chapterId": "ch-legends",
+      "template": "chapter-opener",
+      "pages": [
+        {
+          "side": "left",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Legends & Awards"
+            },
+            {
+              "type": "narrative",
+              "text": "Three seasons of drafts, curses, and rivalries end here — with the league's least explainable dynasty and the awards nobody asked for.",
+              "supportKind": "interpretive",
+              "supportRefs": [
+                {
+                  "primaryMessageId": "m_00025_c6770e4d",
+                  "messageIds": [
+                    "m_00025_c6770e4d",
+                    "m_00066_8097d41d"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "side": "right",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "The Waiver Wire Wizard"
+            },
+            {
+              "type": "narrative",
+              "text": "Two championships. Three different late-round nobodies. Sam has never once explained how.",
+              "supportKind": "source_supported",
+              "supportRefs": [
+                {
+                  "primaryMessageId": "m_00068_e86bbde9",
+                  "messageIds": [
+                    "m_00068_e86bbde9",
+                    "m_00025_c6770e4d",
+                    "m_00066_8097d41d"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-11",
+      "chapterId": "ch-legends",
+      "template": "moment",
+      "pages": [
+        {
+          "side": "left",
+          "blocks": [
+            {
+              "type": "quote",
+              "text": "Nobody wanted my round 9 flyer on a backup RB, your loss",
+              "speakerId": "sam",
+              "timestamp": "2023-09-02T23:41:15Z",
+              "evidence": {
+                "primaryMessageId": "m_00006_e7cfff2d",
+                "messageIds": [
+                  "m_00006_e7cfff2d"
+                ]
+              }
+            },
+            {
+              "type": "quote",
+              "text": "Sam wins it with a guy half the league had never heard of in September. Waiver Wire Wizard behavior",
+              "speakerId": "nina",
+              "timestamp": "2024-01-04T22:00:30Z",
+              "evidence": {
+                "primaryMessageId": "m_00026_eae56b77",
+                "messageIds": [
+                  "m_00026_eae56b77"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "side": "right",
+          "blocks": [
+            {
+              "type": "quote",
+              "text": "waiver wire wizard reclaims the throne. told you in August, nobody listens to me in August and it always costs you",
+              "speakerId": "sam",
+              "timestamp": "2025-12-28T23:00:40Z",
+              "evidence": {
+                "primaryMessageId": "m_00067_6b46b68b",
+                "messageIds": [
+                  "m_00067_6b46b68b"
+                ]
+              }
+            },
+            {
+              "type": "quote",
+              "text": "I don't explain the gift. I just use it.",
+              "speakerId": "sam",
+              "timestamp": "2025-12-28T23:01:40Z",
+              "evidence": {
+                "primaryMessageId": "m_00069_82da53c5",
+                "messageIds": [
+                  "m_00069_82da53c5"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-12",
+      "chapterId": "ch-legends",
+      "template": "superlatives",
+      "pages": [
+        {
+          "side": "left",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "League Superlatives"
+            },
+            {
+              "type": "superlative",
+              "title": "Most Likely to Rage Quit",
+              "winnerIds": [
+                "marcus"
+              ],
+              "rationale": "Threatened to mute the chat after Godfather Bowl losses three years running, and followed through twice.",
+              "supportKind": "source_supported",
+              "evidence": [
+                {
+                  "primaryMessageId": "m_00016_d033a7ac",
+                  "messageIds": [
+                    "m_00016_d033a7ac",
+                    "m_00015_dae302c5"
+                  ]
+                },
+                {
+                  "primaryMessageId": "m_00040_c101b5d0",
+                  "messageIds": [
+                    "m_00040_c101b5d0",
+                    "m_00039_56a0b6f3"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "superlative",
+              "title": "Best Trash Talk",
+              "winnerIds": [
+                "priya"
+              ],
+              "rationale": "Turned one Week 5 blowout into a running bit that lasted three seasons and counting.",
+              "supportKind": "source_supported",
+              "evidence": [
+                {
+                  "primaryMessageId": "m_00013_338f6049",
+                  "messageIds": [
+                    "m_00013_338f6049"
+                  ]
+                },
+                {
+                  "primaryMessageId": "m_00057_5e9f0b3a",
+                  "messageIds": [
+                    "m_00057_5e9f0b3a"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "side": "right",
+          "blocks": [
+            {
+              "type": "superlative",
+              "title": "Waiver Wire MVP",
+              "winnerIds": [
+                "sam"
+              ],
+              "rationale": "Two championships on late-round picks nobody else wanted, three seasons running.",
+              "supportKind": "source_supported",
+              "evidence": [
+                {
+                  "primaryMessageId": "m_00025_c6770e4d",
+                  "messageIds": [
+                    "m_00025_c6770e4d"
+                  ]
+                },
+                {
+                  "primaryMessageId": "m_00066_8097d41d",
+                  "messageIds": [
+                    "m_00066_8097d41d"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "superlative",
+              "title": "Boldest (Wrong) Prediction",
+              "winnerIds": [
+                "tony"
+              ],
+              "rationale": "Predicted Liz would never make the playoffs. She made it two years running and broke the week 13 curse twice.",
+              "supportKind": "source_supported",
+              "evidence": [
+                {
+                  "primaryMessageId": "m_00028_1d7289e2",
+                  "messageIds": [
+                    "m_00028_1d7289e2"
+                  ]
+                },
+                {
+                  "primaryMessageId": "m_00070_9560347d",
+                  "messageIds": [
+                    "m_00070_9560347d"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

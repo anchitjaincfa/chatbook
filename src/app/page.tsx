@@ -1,69 +1,123 @@
-import Image from "next/image";
+import Link from "next/link";
+import { WaitlistForm } from "@/features/consent/waitlist-form";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <div className="mx-auto max-w-5xl px-6 py-16 space-y-24">
+      <section className="grid gap-10 md:grid-cols-2 md:items-center">
+        <div className="space-y-6">
+          <p className="text-sm font-medium uppercase tracking-widest text-accent">
+            For your fantasy football league chat
+          </p>
+          <h1 className="font-serif-display text-4xl md:text-5xl leading-tight">
+            Five years of chaos. One book worth reading.
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+          <p className="text-lg text-ink-soft leading-relaxed">
+            ChatBook reads your league&rsquo;s group chat and finds the ~100 pages worth keeping —
+            the drafts, the trash talk, the curses that never die. It doesn&rsquo;t just export your
+            messages. It edits them into chapters, quotes, and verified callbacks, and builds a real
+            hardcover book.
+          </p>
+          <div className="flex flex-wrap gap-4 pt-2">
+            <Link
+              href="/sample"
+              className="rounded-full bg-accent px-6 py-3 text-sm font-medium text-accent-foreground hover:opacity-90 transition-opacity"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              See the sample book →
+            </Link>
+            <Link
+              href="/create"
+              className="rounded-full border border-paper-border px-6 py-3 text-sm font-medium hover:bg-paper transition-colors"
             >
-              Learning
-            </a>{" "}
-            center.
+              Try your own chat
+            </Link>
+          </div>
+        </div>
+        <div className="rounded-2xl border border-paper-border bg-paper p-6 shadow-sm">
+          <p className="font-serif-display italic text-lg leading-relaxed text-ink-soft">
+            &ldquo;Two years and two more &lsquo;bulletproof&rsquo; round-1 picks later, the league
+            had seen enough to call it a pattern.&rdquo;
+          </p>
+          <p className="mt-4 text-sm text-muted">
+            — a verified &ldquo;Then &amp; Now&rdquo; callback spread, generated from a real league
+            chat. Every quote on this page traces back to the exact message it came from.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      <section className="space-y-8">
+        <h2 className="font-serif-display text-2xl">How it works</h2>
+        <ol className="grid gap-6 md:grid-cols-4 text-sm">
+          {[
+            {
+              n: "1",
+              t: "Upload your export",
+              d: "One WhatsApp .txt export. Parsed in your browser — nothing is saved until you say so.",
+            },
+            {
+              n: "2",
+              t: "AI finds the story",
+              d: "A multi-pass pipeline finds recurring jokes, rivalries, and callbacks — and verifies every one against the original messages before trusting it.",
+            },
+            {
+              n: "3",
+              t: "You review everything",
+              d: "Every quote, chapter, and superlative is yours to approve, edit, or remove — page by page, before anything is final.",
+            },
+            {
+              n: "4",
+              t: "A real book",
+              d: "A 12-spread, 24-page print-ready hardcover layout you can download today.",
+            },
+          ].map((s) => (
+            <li key={s.n} className="space-y-2">
+              <span className="font-serif-display text-3xl text-accent">{s.n}</span>
+              <p className="font-medium">{s.t}</p>
+              <p className="text-muted">{s.d}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="grid gap-10 md:grid-cols-2">
+        <div className="space-y-4">
+          <h2 className="font-serif-display text-2xl">Before you upload anything</h2>
+          <ul className="space-y-3 text-sm text-ink-soft">
+            <li>
+              <strong>Format:</strong> one WhatsApp .txt export for this pilot. iMessage, Messenger,
+              and Discord are on the roadmap, not built yet.
+            </li>
+            <li>
+              <strong>Price:</strong> books are expected to start around $149 for the first hardcover
+              copy — a real quoted price, not the deposit itself. Nothing is charged in this pilot.
+            </li>
+            <li>
+              <strong>Who this is for:</strong> private, personal use only, by someone 18+ with the
+              authority to use the chat. Read the full{" "}
+              <Link href="/terms" className="underline hover:text-accent">
+                terms
+              </Link>{" "}
+              before uploading.
+            </li>
+            <li>
+              <strong>Your data:</strong> processed to build your preview, never sold, never used to
+              train a model beyond your own book. Full breakdown on the{" "}
+              <Link href="/data-flow" className="underline hover:text-accent">
+                data handling page
+              </Link>
+              .
+            </li>
+          </ul>
         </div>
-      </main>
+        <div id="waitlist" className="rounded-2xl border border-paper-border bg-paper p-6">
+          <h2 className="font-serif-display text-2xl mb-1">Join the pilot</h2>
+          <p className="text-sm text-muted mb-5">
+            This is a non-binding expression of interest — it doesn&rsquo;t charge you or reserve
+            production capacity.
+          </p>
+          <WaitlistForm />
+        </div>
+      </section>
     </div>
   );
 }
